@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prescription - CityCare Hospital</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #2d3436;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 24px;
+        }
+        .form-container {
+            max-width: 500px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+        }
+        h2, h1 {
+            text-align: center;
+            color: #2d3436;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        button {
+            width: 100%;
+            background: #0984e3;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #74b9ff;
+        }
+        .result-container {
+            max-width: 500px;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    
+        <h1>Get Prescription</h1>
+        <form action="/getPrescription" method="post" style="max-width:400px;margin:auto;">
+            <label for="symptoms">Enter Disease or Symptoms:</label>
+            <input type="text" id="symptoms" name="symptoms" required style="width:100%;padding:8px;margin-bottom:10px;">
+            <button type="submit" style="padding:8px 16px;">Get Prescription</button>
+        </form>
+        <div style="max-width:400px;margin:auto;margin-top:30px;">
+            <h2>Prescription:</h2>
+            <p th:text="${prescription}"></p>
+        </div>
+</body>
+</html>

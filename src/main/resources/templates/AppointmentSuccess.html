@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Appointment Success</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f8; }
+        .container { max-width: 500px; margin: 60px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0px 4px 8px rgba(0,0,0,0.1); text-align: center; }
+        h1 { color: #27ae60; }
+        table { margin: 20px auto; border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 8px; }
+        th { background: #f4f6f8; }
+        .btn { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #0984e3; color: white; border: none; border-radius: 8px; text-decoration: none; font-size: 16px; }
+        .btn:hover { background: #74b9ff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Your appointment is successfully booked!</h1>
+        <table>
+            <tr><th>Name</th><td th:text="${user.name}"></td></tr>
+            <tr><th>Mobile</th><td th:text="${user.mobile}"></td></tr>
+            <tr><th>Appointment Date</th><td th:text="${user.appointmentDate}"></td></tr>
+        </table>
+    <a class="btn" href="/Patient/DashBoard">Back</a>
+    </div>
+</body>
+</html>

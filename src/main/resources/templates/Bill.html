@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        🏥 CityCare Hospital - Bill
+    </header>
+    <div style="max-width:600px;margin:40px auto;background:white;padding:25px;border-radius:12px;box-shadow:0px 4px 8px rgba(0,0,0,0.1);">
+        <h2 style="text-align:center;color:#2d3436;">Your Due Bill</h2>
+        <div th:if="${user != null}">
+            <p><strong>Name:</strong> <span th:text="${user.name}"></span></p>
+            <p><strong>Email:</strong> <span th:text="${user.email}"></span></p>
+            <p><strong>Appointment Date:</strong> <span th:text="${user.appointmentDate}"></span></p>
+            <p><strong>Due Amount:</strong> ₹<span th:text="${user.billDue}"></span></p>
+        </div>
+        <div th:if="${user == null}">
+            <p>No bill found for this patient.</p>
+        </div>
+    </div>
+</body>
+</html>

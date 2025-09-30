@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Hospital - Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #f4f7f6; /* Lighter, subtle background */
+            margin: 0;
+            padding: 0;
+            color: #343a40;
+        }
+
+        /* Enhanced Header */
+        header {
+            background: #0056b3; /* Primary Blue */
+            color: #fff;
+            text-align: center;
+            padding: 25px 0 15px 0;
+            font-size: 2.5rem;
+            font-weight: 300; /* Lighter font weight for modern feel */
+            letter-spacing: 2px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .logo-container {
+            display: inline-flex;
+            align-items: center;
+            margin-right: 15px;
+        }
+        .logo-container i {
+            font-size: 3rem; /* Large icon for impact */
+            color: #ffc107; /* Accent Yellow */
+            margin-right: 12px;
+            text-shadow: 0 0 5px rgba(0,0,0,0.3);
+        }
+
+        /* Marquee Tag Style */
+        .marquee-container {
+            background: #17a2b8; /* Secondary Blue/Cyan */
+            color: #fff;
+            padding: 8px 0;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Dashboard Container */
+        .dashboard {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px; /* Slightly tighter grid */
+            padding: 40px 20px;
+        }
+
+        /* Card Styles */
+        .card {
+            background: #ffffff;
+            width: 300px; /* Consistent width */
+            min-height: 250px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            transition: box-shadow 0.3s, transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-left: 5px solid #0056b3; /* Color border accent */
+        }
+        /* Make one card stand out */
+        .card.highlight {
+            width: 630px; /* Double width */
+            background: linear-gradient(135deg, #0056b3, #007bff);
+            color: #fff;
+            border-left: none;
+            box-shadow: 0 10px 30px rgba(0, 86, 179, 0.4);
+            flex-direction: row;
+            align-items: center;
+        }
+
+        .card:hover {
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+        }
+        .card.highlight:hover {
+            transform: scale(1.01);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .card.highlight .card-header {
+            border-bottom-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .card h2 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #343a40;
+            margin: 0 0 0 10px;
+        }
+        .card.highlight h2 {
+            color: #fff;
+        }
+
+        .card-icon {
+            font-size: 1.5rem;
+            color: #0056b3;
+        }
+        .card.highlight .card-icon {
+            color: #ffc107;
+        }
+
+        /* Stats Content */
+        .card-content {
+            flex-grow: 1;
+            margin-bottom: 20px;
+            padding-left: 5px;
+        }
+        .stat {
+            font-size: 3.5rem; /* Larger numbers */
+            font-weight: 700;
+            color: #dc3545; /* Red for high importance */
+            line-height: 1.2;
+            display: block;
+        }
+        .card.highlight .stat {
+            font-size: 4.5rem;
+            color: #ffc107;
+            margin-right: 30px;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            color: #6c757d;
+            font-weight: 500;
+        }
+        .card.highlight .stat-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+        }
+
+        /* Button Styles */
+        .card a button {
+            background: #007bff; /* Brighter, more clickable blue */
+            color: #fff;
+            border: none;
+            padding: 12px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+            font-weight: 500;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .card a button:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 86, 179, 0.3);
+        }
+        a {
+            text-decoration: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 960px) {
+            .card.highlight {
+                width: 90%;
+                flex-direction: column;
+                padding: 30px;
+                text-align: center;
+            }
+            .card.highlight .stat {
+                font-size: 3.5rem;
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+        }
+        @media (max-width: 700px) {
+            .dashboard {
+                flex-direction: column;
+                align-items: center;
+            }
+            .card, .card.highlight {
+                width: 90vw;
+            }
+            header {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <i class="fas fa-plus-square"></i>
+        </div>
+        CityCare Hospital - Admin Dashboard
+    </header>
+
+    <div class="marquee-container">
+        <marquee behavior="scroll" direction="left" scrollamount="7">
+            📣 **Critical Alert:** ER Beds Remaining: 2 | 3 New Patient Admissions since midnight | Staff Meeting on Friday at 10:00 AM in Conference Room A.
+        </marquee>
+    </div>
+
+    <div class="dashboard">
+
+        <div class="card highlight">
+            <div class="card-content" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+                <span class="stat">25</span>
+                <div>
+                    <h2 style="color: #fff; font-size: 1.8rem; margin-bottom: 5px;">Patients in Critical Care</h2>
+                    <span class="stat-label">Immediate Attention Required</span>
+                </div>
+            </div>
+            </div>
+
+        <div class="card">
+            <div class="card-header">
+                <i class="card-icon fas fa-user-injured"></i>
+                <h2>Patient Records</h2>
+            </div>
+            <div class="card-content">
+                <span class="stat" style="color: #28a745;">1250</span>
+                <span class="stat-label">Total Active Patients Registered</span>
+            </div>
+            <a href="/Hospital/DashBoard/AllPatients"><button>View All Patients</button></a>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <i class="card-icon fas fa-user-md"></i>
+                <h2>Doctor List</h2>
+            </div>
+            <div class="card-content">
+                <span class="stat" style="color: #ffc107;">112</span>
+                <span class="stat-label">Active Medical Staff</span>
+            </div>
+            <a href="/Hospital/DashBoard/Doctors"><button>View Staff Directory</button></a>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <i class="card-icon fas fa-calendar-check"></i>
+                <h2>Appointments</h2>
+            </div>
+            <div class="card-content">
+                <span class="stat" style="color: #17a2b8;">85</span>
+                <span class="stat-label">Scheduled for Today</span>
+            </div>
+            <a href="/Hospital/DashBoard/Appointments"><button>Manage Appointments</button></a>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <i class="card-icon fas fa-file-invoice-dollar"></i>
+                <h2>Billing Records</h2>
+            </div>
+            <div class="card-content">
+                <span class="stat" style="color: #007bff;">$45,210</span>
+                <span class="stat-label">Outstanding Payments (Last 24h)</span>
+            </div>
+            <a href="/Hospital/DashBoard/Bills"><button>Review Billing Details</button></a>
+        </div>
+
+    </div>
+
+</body>
+</html>

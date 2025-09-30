@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Thank You</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f8; }
+        .container { max-width: 500px; margin: 60px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0px 4px 8px rgba(0,0,0,0.1); text-align: center; }
+        h1 { color: #27ae60; font-size: 2em; }
+        .btn { display: inline-block; margin-top: 30px; padding: 10px 20px; background: #0984e3; color: white; border: none; border-radius: 8px; text-decoration: none; font-size: 16px; }
+        .btn:hover { background: #74b9ff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Thank You!</h1>
+        <p>The bill has been generated and is now visible to the patient.</p>
+    <a class="btn" th:href="@{'/Patient/DashBoard?id=' + ${user.id}}">Go to Patient Dashboard</a>
+    </div>
+</body>
+</html>

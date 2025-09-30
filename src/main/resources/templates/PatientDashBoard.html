@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #2d3436;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 24px;
+        }
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            padding: 30px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: scale(1.05);
+        }
+        .card h2 {
+            margin-bottom: 10px;
+            font-size: 20px;
+            color: #2d3436;
+        }
+        .card button {
+            background: #0984e3;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .card button:hover {
+            background: #74b9ff;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        🏥 CityCare Hospital - Patient Dashboard
+    </header>
+
+    <div class="dashboard">
+        <div class="card">
+            <h2>Book Appointment</h2>
+            <a href="/Patient/DashBoard/BookAppointment"> <button>Book Now</button></a>
+           
+        </div>
+        <div class="card">
+            <h2>View Appointment</h2>
+           <a href="/Patient/DashBoard/ViewAppointment"> <button>View Appointment</button></a>
+        </div>
+        <div class="card">
+            <h2>Prescription</h2>
+          <a href="/Patient/DashBoard/Prescription"> <button>check</button></a>
+        </div>
+        <div class="card">
+            <h2>Bill</h2>
+           <a th:href="@{'/Patient/DashBoard/Bill?id=' + (${user != null ? user.id : 1})}"> <button>Check bill</button></a>
+        </div>
+        </div>
+    </div>
+
+</body>
+</html>

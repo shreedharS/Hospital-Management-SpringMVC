@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Registration</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .auth-container {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        .auth-container h1 {
+            font-size: 26px;
+            margin-bottom: 20px;
+            color: #28a745;
+            text-align: center;
+            font-weight: 700;
+        }
+        .form-control:focus {
+            box-shadow: none;
+            border-color: #28a745;
+        }
+        .btn-submit {
+            background-color: #28a745;
+            color: white;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover {
+            background-color: #1e7e34;
+        }
+        .links {
+            margin-top: 15px;
+            font-size: 14px;
+            text-align: center;
+        }
+        .links a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="auth-container">
+    <h1>Patient Registration</h1>
+    <form action="/patientRegister" method="post">
+        <div class="mb-3">
+            <input type="text" name="fullName" placeholder="Full Name" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <input type="email" name="email" placeholder="Email" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <input type="password" name="password" placeholder="Password (min 8 chars, 1 uppercase, 1 lowercase, 1 number, 1 special char)" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <input type="password" name="confirmPassword" placeholder="Confirm Password (same as above)" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <input type="text" name="mobile" placeholder="Mobile Number" class="form-control" pattern="[6-9][0-9]{9}" required>
+        </div>
+        <div class="mb-3">
+            <select name="gender" class="form-control" required>
+                <option value="" disabled selected>Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-submit w-100 mt-2">Register</button>
+    </form>
+
+    <div class="links">
+        <span>Already have an account? <a href="/patientLogin">Login</a></span>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

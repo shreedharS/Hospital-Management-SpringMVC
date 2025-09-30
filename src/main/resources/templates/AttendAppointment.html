@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attend Appointment</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f8; }
+        .container { max-width: 600px; margin: 40px auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0px 4px 8px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #2d3436; }
+        label { display: block; margin: 10px 0 5px; font-weight: bold; }
+        input, textarea, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; margin-bottom: 15px; font-size: 14px; }
+        button { width: 100%; background: #0984e3; color: white; border: none; padding: 12px; border-radius: 8px; font-size: 16px; cursor: pointer; }
+        button:hover { background: #74b9ff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Attend Appointment</h2>
+        <form action="/admin/processAppointment" method="post">
+            <input type="hidden" name="id" th:value="${user.id}" />
+            <label>Name:</label>
+            <span th:text="${user.name}"></span>
+            <label>Email:</label>
+            <span th:text="${user.email}"></span>
+            <label>Mobile:</label>
+            <span th:text="${user.mobile}"></span>
+            <label>Appointment Date:</label>
+            <span th:text="${user.appointmentDate}"></span>
+            <label for="disease">Disease/Symptoms:</label>
+            <select id="disease" name="disease" onchange="fillPrescription()" style="width:100%;padding:10px;border-radius:8px;margin-bottom:15px;">
+                <option value="">Select Disease/Symptom</option>
+                <option value="fever">Fever</option>
+                <option value="cold">Cold</option>
+                <option value="headache">Headache</option>
+                <option value="cough">Cough</option>
+                <option value="diarrhea">Diarrhea</option>
+                <option value="vomiting">Vomiting</option>
+                <option value="sore throat">Sore Throat</option>
+                <option value="body pain">Body Pain</option>
+                <option value="allergy">Allergy</option>
+                <option value="stomach pain">Stomach Pain</option>
+            </select>
+            <input type="text" id="diseaseText" name="disease" th:value="${user.symptoms}" placeholder="Or enter manually" style="width:100%;padding:10px;border-radius:8px;margin-bottom:15px;">
+            <script>
+                function fillPrescription() {
+                    var disease = document.getElementById('disease').value;
+                    var prescription = '';
+                    if (disease === 'fever') prescription = 'Paracetamol 500mg twice a day';
+                    else if (disease === 'cold') prescription = 'Cetirizine 10mg once a day';
+                    else if (disease === 'headache') prescription = 'Ibuprofen 400mg as needed';
+                    else if (disease === 'cough') prescription = 'Cough syrup 10ml twice a day';
+                    else if (disease === 'diarrhea') prescription = 'ORS solution and Loperamide 2mg if needed';
+                    else if (disease === 'vomiting') prescription = 'Ondansetron 4mg as needed';
+                    else if (disease === 'sore throat') prescription = 'Salt water gargle and lozenges';
+                    else if (disease === 'body pain') prescription = 'Paracetamol 500mg as needed';
+                    else if (disease === 'allergy') prescription = 'Antihistamine (Loratadine 10mg) once a day';
+                    else if (disease === 'stomach pain') prescription = 'Pantoprazole 40mg once a day';
+                    document.getElementById('prescription').value = prescription;
+                }
+            </script>
+            <label for="prescription">Prescription:</label>
+            <textarea id="prescription" name="prescription" th:text="${prescription}" required></textarea>
+            <label for="medicineDetails">Medicine Details (name:price, comma separated):</label>
+            <input type="text" id="medicineDetails" name="medicineDetails" placeholder="e.g. Paracetamol:50,Cetirizine:30" />
+            <label for="medicineTotal">Total Medicine Price:</label>
+            <input type="number" id="medicineTotal" name="medicineTotal" placeholder="e.g. 80" min="0" />
+            <button type="submit">Save & Generate Bill</button>
+        </form>
+    </div>
+</body>
+</html>
